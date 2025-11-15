@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using Test_Taste_Console_Application.Domain.DataTransferObjects;
 
 namespace Test_Taste_Console_Application.Domain.Objects
@@ -33,5 +34,16 @@ namespace Test_Taste_Console_Application.Domain.Objects
         {
             return (Moons != null && Moons.Count > 0);
         }
+
+        /// <summary>
+        /// Calcuate the average Temperature for the planet's moon 
+        /// </summary>
+        /// <returns></returns>
+        public double GetAverageOfMoonTemperature()
+        {
+            var temps = Moons?.Where(m => m.Temperature.HasValue).Select(m => m.Temperature.Value).ToList();
+            return temps != null && temps.Count > 0 ? temps.Average() : 0;
+        }
+
     }
 }

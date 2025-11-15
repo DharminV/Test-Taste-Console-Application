@@ -23,21 +23,36 @@ namespace Test_Taste_Console_Application.Domain.Services
         public void OutputAllPlanetsAndTheirMoonsToConsole()
         {
             //The service gets all the planets from the API.
-            var planets = _planetService.GetAllPlanets().ToArray();
+            Planet[] planets = null;
 
+            Console.WriteLine("OutputAllPlanetsAndTheirMoonsToConsole -> Loading data for all Planets...");
+            try
+            {
+                planets = _planetService.GetAllPlanets().ToArray();
+            }
+            catch (Exception)
+            {
+                Console.WriteLine("Something went wrong while loading data for all Planets.");
+            }
+            
+            Console.WriteLine("Finished data loading for all Planets.");
+
+            Console.WriteLine("Writing data for Planets...");
             //If the planets aren't found, then the function stops and tells that to the user via the console.
-            if (!planets.Any())
+            bool planetsFound = planets == null || (planets != null && !planets.Any()) ? false: true;
+
+            if (!planetsFound)
             {
                 Console.WriteLine(OutputString.NoPlanetsFound);
                 return;
             }
 
             //The column sizes and labels for the planets are configured here. 
-            var columnSizesForPlanets = new[] { 20, 20, 30, 20 };
+            var columnSizesForPlanets = new[] { 20, 20, 30, 20, 20 };
             var columnLabelsForPlanets = new[]
             {
                 OutputString.PlanetNumber, OutputString.PlanetId, OutputString.PlanetSemiMajorAxis,
-                OutputString.TotalMoons
+                OutputString.TotalMoons, OutputString.AvgMoonTemperature
             };
 
             //The column sizes and labels for the moons are configured here.
@@ -63,7 +78,8 @@ namespace Test_Taste_Console_Application.Domain.Services
                     {
                         j.ToString(), CultureInfoUtility.TextInfo.ToTitleCase(planets[i].Id),
                         planets[i].SemiMajorAxis.ToString(),
-                        planets[i].Moons.Count.ToString()
+                        planets[i].Moons.Count.ToString(),
+                        planets[i].GetAverageOfMoonTemperature().ToString()
                     },
                     columnSizesForPlanets);
 
@@ -97,10 +113,12 @@ namespace Test_Taste_Console_Application.Domain.Services
                     --------------------+------------------------------------------------------------------------
                 */
             }
+            Console.WriteLine("OutputAllPlanetsAndTheirMoonsToConsole -> Finished writing data for Planets.");
         }
 
         public void OutputAllMoonsAndTheirMassToConsole()
         {
+            Console.WriteLine("OutputAllMoonsAndTheirMassToConsole -> Loading data...");
             //The function works the same way as the PrintAllPlanetsAndTheirMoonsToConsole function. You can find more comments there.
             var moons = _moonService.GetAllMoons().ToArray();
             
@@ -131,7 +149,7 @@ namespace Test_Taste_Console_Application.Domain.Services
 
             ConsoleWriter.CreateLine(columnSizesForMoons);
             ConsoleWriter.CreateEmptyLines(2);
-            
+
             /*
                 This is an example of the output for the moon around the earth:
                 --------------------+--------------------+------------------------------+--------------------
@@ -141,10 +159,14 @@ namespace Test_Taste_Console_Application.Domain.Services
                 ...more data...
                 --------------------+--------------------+------------------------------+--------------------
              */
+
+            Console.WriteLine("OutputAllMoonsAndTheirMassToConsole -> Finished loading data");
         }
 
         public void OutputAllPlanetsAndTheirAverageMoonGravityToConsole()
         {
+            Console.WriteLine("OutputAllPlanetsAndTheirAverageMoonGravityToConsole -> Loading data...");
+
             //The function works the same way as the PrintAllPlanetsAndTheirMoonsToConsole function. You can find more comments there.
             var planets = _planetService.GetAllPlanets().ToArray();
             if (!planets.Any())
@@ -153,7 +175,7 @@ namespace Test_Taste_Console_Application.Domain.Services
                 return;
             }
 
-            var columnSizes = new[] { 20, 30 };
+            var columnSizes = new[] { 20, 30};
             var columnLabels = new[]
             {
                 OutputString.PlanetId, OutputString.PlanetMoonAverageGravity
@@ -176,7 +198,7 @@ namespace Test_Taste_Console_Application.Domain.Services
 
             ConsoleWriter.CreateLine(columnSizes);
             ConsoleWriter.CreateEmptyLines(2);
-            
+
             /*
                 --------------------+--------------------------------------------------
                 Planet's Number     |Planet's Average Moon Gravity
@@ -184,6 +206,8 @@ namespace Test_Taste_Console_Application.Domain.Services
                 1                   |0.0f
                 --------------------+--------------------------------------------------
             */
+
+            Console.WriteLine("OutputAllPlanetsAndTheirAverageMoonGravityToConsole -> Finished loading data");
         }
     }
 }

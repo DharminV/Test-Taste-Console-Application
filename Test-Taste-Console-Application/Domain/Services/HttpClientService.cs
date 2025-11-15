@@ -19,6 +19,7 @@ namespace Test_Taste_Console_Application.Domain.Services
             Client.BaseAddress = new Uri(UriPath.BaseUri);
             Client.DefaultRequestHeaders.Accept.Add(new
                 MediaTypeWithQualityHeaderValue(HttpClientSettings.JsonType));
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "81503011-ffb6-4079-b4c7-97e05c58b6a9");
         }
     }
 }
